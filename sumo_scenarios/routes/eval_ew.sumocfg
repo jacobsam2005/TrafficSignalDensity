@@ -1,0 +1,14 @@
+<configuration>
+    <input>
+        <net-file value="../timer_intersection/intersection.net.xml"/>
+        <route-files value="eval_ew.rou.xml"/>
+    </input>
+    <time>
+        <begin value="0"/>
+        <end value="3600"/>
+        <step-length value="1"/>
+    </time>
+    <processing>
+        <time-to-teleport value="300"/>
+    </processing>
+</configuration>
