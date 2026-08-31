@@ -20,8 +20,8 @@ import os
 # ── Config ────────────────────────────────────────────────────────────────────
 MODEL_NAME      = 'yolo11x.pt'
 VEHICLE_CLASSES = {'car', 'truck', 'bus', 'motorcycle', 'bicycle', 'ambulance'}
-CONF            = 0.15
-IMGSZ           = 1280
+CONF            = 0.10
+IMGSZ           = 1536
 
 # Priority colours
 COLOR_GREEN  = (0, 255, 0)

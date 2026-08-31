@@ -1,8 +1,48 @@
-﻿*.pt
+# Model weights (large binary files)
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Video/media files (large)
 *.mp4
 *.avi
 *.mov
-venv/
+*.mkv
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Training outputs
 runs/
+logs/*.log
+cli.log
+predict.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Byte-compiled / optimized
+*.so
+*.dylib

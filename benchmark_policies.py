@@ -247,8 +247,19 @@ if __name__ == "__main__":
 
     # ── RL policies ───────────────────────────────────────────────────────────
     for model_path in args.models:
-        policy_name = f"RL_{os.path.basename(model_path)}"
-        model = PPO.load(model_path)
+        # Remove .zip extension if present (PPO.load() adds it automatically)
+        clean_path = model_path.rstrip('.zip') if model_path.endswith('.zip') else model_path
+        
+        # Check if model file exists
+        model_files = [clean_path + ".zip", clean_path]
+        model_exists = any(os.path.exists(f) for f in model_files)
+        if not model_exists:
+            print(f"ERROR: Model file not found: {clean_path}.zip")
+            print(f"  Please train a model first using: python train_best_rl.py")
+            continue
+        
+        policy_name = f"RL_{os.path.basename(clean_path)}"
+        model = PPO.load(clean_path)
         all_results[policy_name] = {}
         print(f"\nBenchmarking {policy_name}...")
         for scenario in EVAL_SCENARIOS:
